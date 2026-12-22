@@ -90,7 +90,7 @@ The checker was tried on 20 physical phones (Galaxy Note9 with a custom ROM). Al
 Edit the CSV files in [`data/curated/`](data/curated) and run:
 
 ```
-npm run build
+npm run build-data
 npm test
 ```
 

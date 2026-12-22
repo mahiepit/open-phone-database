@@ -1,6 +1,6 @@
 {
   "name": "open-phone-database",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open database of Android and iOS phones: model codes, specs, User-Agents, build fingerprints, and tools to check whether a device is what it claims to be.",
   "type": "module",
   "license": "MIT",
@@ -42,7 +42,7 @@
   ],
   "scripts": {
     "test": "node --test",
-    "build": "node scripts/build-data.mjs",
+    "build-data": "node scripts/build-data.mjs",
     "refresh": "node scripts/fetch-fingerprints.mjs && node scripts/build-data.mjs --refresh",
     "export": "node scripts/export.mjs",
     "serve": "node scripts/serve.mjs"

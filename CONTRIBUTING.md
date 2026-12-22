@@ -7,7 +7,7 @@ Corrections and new devices are welcome, in English or Vietnamese.
 Edit `data/curated/soc.csv`, `apple.csv` or `arm-cpu-parts.csv`, then:
 
 ```
-npm run build
+npm run build-data
 npm test
 ```
 

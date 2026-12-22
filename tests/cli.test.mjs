@@ -6,6 +6,14 @@ import { fileURLToPath } from 'node:url';
 const BIN = fileURLToPath(new URL('../bin/phonedb.mjs', import.meta.url));
 const run = (args, input) => spawnSync(process.execPath, [BIN, ...args], { encoding: 'utf8', input, maxBuffer: 16 << 20 });
 
+// npm treats these script names as "build this package first" when it installs from GitHub.
+// That step fails on npm 11, so `npx github:mahiepit/open-phone-database` would stop working.
+test('package.json has no script that makes npm prepare a GitHub install', async () => {
+  const { default: fs } = await import('node:fs');
+  const { scripts } = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  for (const name of ['preinstall', 'install', 'postinstall', 'prepack', 'build', 'prepare']) assert.equal(scripts[name], undefined, name);
+});
+
 test('look-up prints the device and exits 0', () => {
   const r = run(['iPhone16,2']);
   assert.equal(r.status, 0);

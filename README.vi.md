@@ -85,7 +85,7 @@ Công cụ đã được thử trên 20 điện thoại thật (Galaxy Note9 ch�
 Sửa các file CSV trong [`data/curated/`](data/curated) rồi chạy:
 
 ```
-npm run build
+npm run build-data
 npm test
 ```
 
