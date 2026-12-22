@@ -120,3 +120,4 @@ Please check the network (BNB Smart Chain or Ethereum) before sending.
 - **[DiaChiMoi](https://github.com/mahiepit/DiaChiMoi)**: convert old Vietnamese addresses to the 2025 administrative units
 - **[SkillLint](https://github.com/mahiepit/SkillLint)**: lint Agent Skills (SKILL.md) for every coding agent
 - **[PaperViet](https://github.com/mahiepit/PaperViet)**: read English research papers in Vietnamese
+- **[AI Junk Cleaner](https://github.com/mahiepit/ai-junk-cleaner)**: free Windows cleaner for the junk AI coding tools leave behind

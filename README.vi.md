@@ -115,3 +115,4 @@ Vui lòng kiểm tra đúng mạng (BNB Smart Chain hoặc Ethereum) trước kh
 - **[DiaChiMoi](https://github.com/mahiepit/DiaChiMoi)**: chuyển địa chỉ cũ sang đơn vị hành chính mới sau sáp nhập 2025
 - **[SkillLint](https://github.com/mahiepit/SkillLint)**: kiểm tra SKILL.md có hợp lệ và chạy được trên mọi agent
 - **[PaperViet](https://github.com/mahiepit/PaperViet)**: đọc bài báo khoa học tiếng Anh bằng tiếng Việt
+- **[AI Junk Cleaner](https://github.com/mahiepit/ai-junk-cleaner)**: dọn rác do Claude Code, Codex, Cursor và các công cụ AI khác bỏ lại trên Windows
