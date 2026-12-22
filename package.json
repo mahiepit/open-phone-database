@@ -1,0 +1,50 @@
+{
+  "name": "open-phone-database",
+  "version": "1.0.0",
+  "description": "Open database of Android and iOS phones: model codes, specs, User-Agents, build fingerprints, and tools to check whether a device is what it claims to be.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Thảo Gia (https://github.com/mahiepit)",
+  "homepage": "https://mahiepit.github.io/open-phone-database/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mahiepit/open-phone-database.git"
+  },
+  "bugs": "https://github.com/mahiepit/open-phone-database/issues",
+  "keywords": [
+    "phone-database",
+    "device-database",
+    "android-devices",
+    "iphone-models",
+    "device-identifiers",
+    "user-agent",
+    "build-fingerprint",
+    "device-detection",
+    "phone-specs",
+    "soc"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "phonedb": "bin/phonedb.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./core": "./src/db.mjs",
+    "./data/*": "./data/*"
+  },
+  "files": [
+    "bin",
+    "src",
+    "data",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build-data.mjs",
+    "refresh": "node scripts/fetch-fingerprints.mjs && node scripts/build-data.mjs --refresh",
+    "export": "node scripts/export.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

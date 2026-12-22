@@ -1,0 +1,41 @@
+# Rebuilds the data once a month. Nothing reaches main on its own: the result goes to a
+# branch, and an issue with a compare link asks the maintainer to look at it.
+name: refresh data
+on:
+  schedule:
+    - cron: '17 3 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run refresh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: node --test
+      - name: Push a branch and open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data ':!data/meta.json'; then
+            echo "No changes"
+            exit 0
+          fi
+          branch="data-$(date +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data
+          git commit -m "Refresh data $(date +%Y-%m)"
+          git push --force origin "$branch"
+          gh issue create --title "Data refresh $(date +%Y-%m) is ready" --body "Tests passed. Review and merge: ${{ github.server_url }}/${{ github.repository }}/compare/main...$branch"

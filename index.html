@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Phone Database: Android & iOS model codes, specs, User-Agents</title>
+  <meta name="description" content="Free, open database of Android and iOS phones. Look up a model code, see chip, RAM and screen, and check whether the phone in your hand matches what it claims to be.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='4' y='1' width='8' height='14' rx='2' fill='%230f766e'/><rect x='5' y='3' width='6' height='9' fill='white'/></svg>">
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <h1>Open Phone Database</h1>
+      <nav>
+        <a href="https://github.com/mahiepit/open-phone-database">GitHub</a>
+        <button id="lang" type="button" aria-label="Change language">Tiếng Việt</button>
+      </nav>
+    </div>
+    <p id="tagline"></p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-search" aria-controls="search"></button>
+      <button type="button" role="tab" id="tab-mine" aria-controls="mine"></button>
+      <button type="button" role="tab" id="tab-serial" aria-controls="serial"></button>
+    </div>
+  </header>
+  <main>
+    <section id="search" role="tabpanel" aria-labelledby="tab-search">
+      <label class="sr" for="q" id="q-label"></label>
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p id="status" role="status"></p>
+      <div class="split">
+        <ul id="results"></ul>
+        <article id="detail" tabindex="-1"></article>
+      </div>
+    </section>
+    <section id="mine" role="tabpanel" aria-labelledby="tab-mine" hidden></section>
+    <section id="serial" role="tabpanel" aria-labelledby="tab-serial" hidden></section>
+  </main>
+  <footer id="footer"></footer>
+  <script type="module" src="web/app.mjs"></script>
+</body>
+</html>

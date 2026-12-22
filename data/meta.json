@@ -1,0 +1,14 @@
+{
+  "updated": "2026-12-22",
+  "chromeStable": "160.0.8195.60",
+  "counts": {
+    "android": 39375,
+    "androidWithSpecs": 22006,
+    "androidModels": 42457,
+    "androidBrands": 3632,
+    "apple": 181,
+    "soc": 259,
+    "fingerprints": 437
+  },
+  "socCoverage": 0.947
+}
